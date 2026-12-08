@@ -46,6 +46,7 @@ namespace YARG.Gameplay.Player
         // Drives Circular-only kick animation/flash differences (see FinishInitialization and
         // the AnimateFret/PlayKickFretAnimation call sites below).
         private bool _isCircularTheme;
+        public bool IsCircularTheme => _isCircularTheme;
 
         // The highway ordering is indexed by pad, so we need a special value for dedicated-lane double kicks, since those are
         // indistinguishable from 1x kicks by pad number

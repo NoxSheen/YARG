@@ -61,6 +61,7 @@ namespace YARG.Gameplay.Visuals
             // Show and set material properties
             NoteGroup.SetActive(true);
             NoteGroup.Initialize();
+            AttachKickSeparators();
 
             // Override the ghost note's center strip emission from the color
             // profile. Ghost and cymbal-ghost notes have a dark strip material

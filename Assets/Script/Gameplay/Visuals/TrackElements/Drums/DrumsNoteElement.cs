@@ -98,7 +98,26 @@ namespace YARG.Gameplay.Visuals
         {
             base.OnStarPowerUpdated();
 
+            // The star power swap may have switched to a kick model that has no separators yet
+            AttachKickSeparators();
             UpdateColor();
+        }
+
+        /// <summary>
+        /// Splits the kick bar into one segment per lane. Safe to call every time a note is set up, since
+        /// a kick model only gets its separators once.
+        /// </summary>
+        protected void AttachKickSeparators()
+        {
+            // Circular only, since it has no drum models of its own and falls back to the Rectangular ones.
+            // Dedicated kick lanes have no bar spanning the pads, so there is nothing to split.
+            if (NoteGroup == null || !Player.IsCircularTheme ||
+                NoteRef.Pad != 0 || Player.NumberOfDedicatedKickLanes > 0)
+            {
+                return;
+            }
+
+            KickSeparators.AddTo(NoteGroup, Player.LaneCount);
         }
 
         protected static int GetColorFromPulse(int color, float pulse)
